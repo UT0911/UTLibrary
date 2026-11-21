@@ -2,7 +2,7 @@
 
 [ドキュメント](https://ut0911.github.io/UTLibrary/)
 
-##
+## ディレクトリ構成
 
 * [UTLib](https://github.com/UT0911/UTLibrary/tree/main/UTLib)
     * [graph,grid](https://github.com/UT0911/UTLibrary/tree/main/UTLib/graph%2Cgrid)
