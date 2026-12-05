@@ -62,7 +62,7 @@ void arrOut(const vector<T> &arr, const U start, const U end)
 }
 
 template <typename T, typename U>
-void arrOut2(const vector<vector<T>> &arr, const U startH, const U startW, const U endH, const U endW)
+void arrOut(const vector<vector<T>> &arr, const U startH, const U startW, const U endH, const U endW)
 {
     for (U i = startH; i < endH; i++)
     {
@@ -196,7 +196,7 @@ vector<T> Imos(const U N, const U M, const vector<U> &L, const vector<U> &R, con
 }
 
 template <typename T, typename U>
-vector<vector<T>> Imos2(const U N, const U M, const U K, const vector<U> &r1, const vector<U> &c1, const vector<U> &r2, const vector<U> &c2, const vector<T> &W)
+vector<vector<T>> Imos(const U N, const U M, const U K, const vector<U> &r1, const vector<U> &c1, const vector<U> &r2, const vector<U> &c2, const vector<T> &W)
 {
     vector<vector<T>> A(N + 2, vector<T>(M + 2, 0));
     for (int i = 0; i < K; i++)
@@ -238,7 +238,7 @@ vector<T> PrefixSum(const U N, const vector<T> &A)
 }
 
 template <typename T, typename U>
-vector<vector<T>> PrefixSum2(const U N, const U M, const vector<vector<T>> &A)
+vector<vector<T>> PrefixSum(const U N, const U M, const vector<vector<T>> &A)
 {
     vector<vector<T>> ruiseki(N + 1, vector<T>(M + 1, 0));
     for (int i = 1; i <= N; i++)
@@ -293,7 +293,7 @@ vector<vector<int>> BFS(const int H, const int W, const vector<string> &S, const
     return dist;
 }
 
-vector<vector<int>> BFS2(const int H, const int W, const vector<string> &h, const vector<string> &v, const int si, const int sj)
+vector<vector<int>> BFS(const int H, const int W, const vector<string> &h, const vector<string> &v, const int si, const int sj)
 {
     vector<vector<int>> dist(H, vector<int>(W, intM));
     queue<tuple<int, int, int>> q;
@@ -372,7 +372,7 @@ vector<pair<T, int>> RLE(const vector<T> &A)
     return data;
 }
 
-vector<pair<char, int>> RLE2(const string &S)
+vector<pair<char, int>> RLE(const string &S)
 {
     int cnt = 1;
     int len = S.size();
@@ -392,6 +392,96 @@ vector<pair<char, int>> RLE2(const string &S)
     }
     data.push_back({S[len - 1], cnt});
     return data;
+}
+
+template <typename T, typename U>
+vector<vector<T>> Rotate(const U N, const U M, const vector<vector<T>> &A, int dir)
+{
+    if (dir == 0)
+    {
+        return A;
+    }
+    else if (dir == 1)
+    {
+        vector<vector<T>> B(M, vector<T>(N));
+        for (int i = 0; i < M; i++)
+        {
+            for (int j = 0; j < N; j++)
+            {
+                B[i][j] = A[N - 1 - j][i];
+            }
+        }
+        return B;
+    }
+    else if (dir == 2)
+    {
+        vector<vector<T>> B(N, vector<T>(M));
+        for (int i = 0; i < N; i++)
+        {
+            for (int j = 0; j < M; j++)
+            {
+                B[i][j] = A[N - 1 - i][M - 1 - j];
+            }
+        }
+        return B;
+    }
+    else if (dir == 3)
+    {
+        vector<vector<T>> B(M, vector<T>(N));
+        for (int i = 0; i < M; i++)
+        {
+            for (int j = 0; j < N; j++)
+            {
+                B[i][j] = A[j][M - 1 - i];
+            }
+        }
+        return B;
+    }
+}
+
+template <typename T>
+vector<string> Rotate(const T N, const T M, const vector<string> &A, int dir)
+{
+    if (dir == 0)
+    {
+        return A;
+    }
+    else if (dir == 1)
+    {
+        vector<string> B(M, string(N, '.'));
+        for (int i = 0; i < M; i++)
+        {
+            for (int j = 0; j < N; j++)
+            {
+                B[i][j] = A[N - 1 - j][i];
+            }
+        }
+        return B;
+    }
+    else if (dir == 2)
+    {
+        vector<string> B(N, string(M, '.'));
+        for (int i = 0; i < N; i++)
+        {
+            for (int j = 0; j < M; j++)
+            {
+                B[i][j] = A[N - 1 - i][M - 1 - j];
+            }
+        }
+        return B;
+    }
+    else if (dir == 3)
+    {
+        vector<string> B(M, string(N, '.'));
+        for (int i = 0; i < M; i++)
+        {
+            for (int j = 0; j < N; j++)
+            {
+                B[i][j] = A[j][M - 1 - i];
+            }
+        }
+        return B;
+    }
 }
 
 // cout << fixed << setprecision(20) <<
