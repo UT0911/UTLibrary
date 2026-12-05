@@ -42,7 +42,7 @@ namespace UTLib
         return dist;
     }
 
-    vector<vector<int>> BFS2(const int H, const int W, const vector<string> &h, const vector<string> &v, const int si, const int sj)
+    vector<vector<int>> BFS(const int H, const int W, const vector<string> &h, const vector<string> &v, const int si, const int sj)
     {
         vector<vector<int>> dist(H, vector<int>(W, intM));
         queue<tuple<int, int, int>> q;

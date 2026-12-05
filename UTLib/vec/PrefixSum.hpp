@@ -19,7 +19,7 @@ namespace UTLib
     }
 
     template <typename T, typename U>
-    vector<vector<T>> PrefixSum2(const U N, const U M, const vector<vector<T>> &A)
+    vector<vector<T>> PrefixSum(const U N, const U M, const vector<vector<T>> &A)
     {
         vector<vector<T>> ruiseki(N + 1, vector<T>(M + 1, 0));
         for (int i = 1; i <= N; i++)

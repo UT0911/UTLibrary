@@ -31,7 +31,7 @@ namespace UTLib
         return data;
     }
 
-    vector<pair<char, int>> RLE2(const string &S)
+    vector<pair<char, int>> RLE(const string &S)
     {
         int cnt = 1;
         int len = S.size();
